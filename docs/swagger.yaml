@@ -1,0 +1,131 @@
+basePath: /api/v1
+definitions:
+  schema.Note:
+    properties:
+      content:
+        type: string
+      id: {}
+      name:
+        type: string
+    type: object
+  schema.NoteIn:
+    properties:
+      content:
+        type: string
+      name:
+        type: string
+    type: object
+  schema.User:
+    properties:
+      email:
+        type: string
+      id: {}
+      name:
+        type: string
+    type: object
+  schema.UserIn:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: This is a sample server for a Gin API with SurrealDB.
+  title: My Awesome API
+  version: "1.0"
+paths:
+  /notes:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves all notes records from the database
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of notes
+          schema:
+            items:
+              $ref: '#/definitions/schema.Note'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Get all notes
+    post:
+      consumes:
+      - application/json
+      description: Creates a new note record in the database
+      parameters:
+      - description: Note data
+        in: body
+        name: note
+        required: true
+        schema:
+          $ref: '#/definitions/schema.NoteIn'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: The created note
+          schema:
+            $ref: '#/definitions/schema.Note'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Create a new note
+  /users:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves all user records from the database
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of users
+          schema:
+            items:
+              $ref: '#/definitions/schema.User'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Get all users
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user record in the database
+      parameters:
+      - description: User data
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/schema.UserIn'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: The created user
+          schema:
+            $ref: '#/definitions/schema.User'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Create a new user
+swagger: "2.0"

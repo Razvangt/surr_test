@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # The service for your Go Gin application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gin-app
+    ports:
+      - "8080:8080"
+    environment:
+      # Inject environment variables for the app to connect to the DB
+      DB_HOST: surrealdb
+      DB_USER: root
+      DB_PASS: root
+      DB_NAMESPACE: test
+      DB_DATABASE: test
+    depends_on:
+      - surrealdb # Ensure the database container starts before the app container
+    restart: on-failure
+
+  # The service for the SurrealDB database
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    container_name: surrealdb
+    ports:
+      - "8000:8000"
+    command: start --user root --pass root --log debug memory # Use a persistent path for production
+    restart: always
+
+# You can define a network here for better isolation, though not strictly required for this simple example
+# networks:
+#   my-app-network:
+#     driver: bridge

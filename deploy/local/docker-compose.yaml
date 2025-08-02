@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    container_name: surrealdb
+    ports:
+      - "8001:8000"
+    volumes:
+      - surrealdb-data:/data
+    command: start --user root --pass root --log debug memory # Use a persistent path for production
+    restart: always
+volumes:
+  surrealdb-data:
